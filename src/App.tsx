@@ -1,5 +1,6 @@
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Pricing from './components/Pricing'
 
 function App() {
   return (
@@ -7,6 +8,7 @@ function App() {
       <Header />
       <main id="home">
         <Hero />
+        <Pricing />
       </main>
     </>
   )
