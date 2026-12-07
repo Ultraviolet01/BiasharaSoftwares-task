@@ -2,6 +2,7 @@ import CheckItem from './CheckItem'
 import Container from './Container'
 import HeroVisual from './HeroVisual'
 import { ArrowRightIcon } from './Icons'
+import { buttonClasses } from './buttonStyles'
 
 const highlights = ['Mobile-friendly', 'M-PESA ready', 'Local support']
 
@@ -30,14 +31,14 @@ function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-3.5 lg:justify-start">
             <a
               href="#pricing"
-              className="inline-flex items-center justify-center gap-2 rounded-btn border-[1.5px] border-brand bg-brand px-6 py-3 text-base font-semibold text-white transition-colors hover:border-brand-dark hover:bg-brand-dark"
+              className={buttonClasses('primary')}
             >
               Start your project
-              <ArrowRightIcon className="size-4" />
+              <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
             <a
               href="#"
-              className="inline-flex items-center justify-center rounded-btn border-[1.5px] border-navy bg-white px-6 py-3 text-base font-semibold text-navy transition-colors hover:bg-lavender"
+              className={buttonClasses('outline')}
             >
               See our work
             </a>

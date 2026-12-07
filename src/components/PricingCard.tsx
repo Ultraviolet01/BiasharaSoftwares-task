@@ -1,5 +1,6 @@
 import { formatKes, type BillingCycle, type PricingPlan } from '../data/pricing'
 import CheckItem from './CheckItem'
+import { buttonClasses } from './buttonStyles'
 
 type PricingCardProps = {
   plan: PricingPlan
@@ -73,11 +74,7 @@ function PricingCard({ plan, billingCycle, className = '' }: PricingCardProps) {
 
       <button
         type="button"
-        className={`mt-auto w-full rounded-btn border-[1.5px] px-5 py-2.5 text-base font-semibold transition-colors ${
-          isFeatured
-            ? 'border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark'
-            : 'border-navy bg-white text-navy hover:bg-lavender'
-        }`}
+        className={buttonClasses(isFeatured ? 'primary' : 'outline', 'sm', 'mt-auto w-full')}
       >
         {plan.cta}
       </button>

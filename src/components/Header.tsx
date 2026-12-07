@@ -3,6 +3,7 @@ import logo from '../assets/logo.png'
 import { navLinks } from '../data/navigation'
 import Container from './Container'
 import { CloseIcon, MenuIcon } from './Icons'
+import { buttonClasses } from './buttonStyles'
 
 // Matches Tailwind's `lg` breakpoint, where the full navigation is shown.
 const DESKTOP_QUERY = '(min-width: 1024px)'
@@ -69,7 +70,7 @@ function Header() {
 
         <a
           href="#pricing"
-          className="hidden rounded-btn bg-brand px-5 py-2.5 text-base font-semibold text-white transition-colors hover:bg-brand-dark lg:inline-block"
+          className={buttonClasses('primary', 'sm', 'hidden lg:inline-flex')}
         >
           Get a quote
         </a>
@@ -111,7 +112,7 @@ function Header() {
           <a
             href="#pricing"
             onClick={closeMenu}
-            className="mt-3 block rounded-btn bg-brand px-5 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-brand-dark"
+            className={buttonClasses('primary', 'md', 'mt-3 flex w-full')}
           >
             Get a quote
           </a>
