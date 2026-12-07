@@ -8,7 +8,7 @@ const highlights = ['Mobile-friendly', 'M-PESA ready', 'Local support']
 function Hero() {
   return (
     <section aria-labelledby="hero-title" className="overflow-hidden">
-      <Container className="grid items-center gap-12 pt-12 pb-16 sm:pt-12 sm:pb-12 lg:grid-cols-[1fr_auto] lg:gap-8 lg:pt-20 lg:pb-20">
+      <Container className="grid items-center gap-12 pt-12 pb-16 sm:pt-12 sm:pb-12 lg:grid-cols-[1fr_auto] lg:gap-8 lg:pt-24 lg:pb-24">
         <div className="text-center lg:text-left">
           <p className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3.5 py-1.5 text-sm font-medium text-accent-dark">
             <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
