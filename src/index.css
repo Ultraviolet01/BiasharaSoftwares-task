@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/* Design tokens from the task brief */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #5e17eb;
+  --color-brand-dark: #4a0fc4;
+  --color-accent: #ff7a1f;
+  --color-navy: #1d0b45;
+  --color-lavender: #f4edff;
+  --color-muted: #5b5475;
+  --color-line: #e7e3f0;
+
+  --radius-btn: 10px;
+  --radius-card: 18px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+  }
+
+  /* One consistent, clearly visible focus ring for keyboard users */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
