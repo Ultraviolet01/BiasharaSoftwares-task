@@ -1,0 +1,124 @@
+import { useEffect, useRef, useState } from 'react'
+import logo from '../assets/logo.png'
+import { navLinks } from '../data/navigation'
+import Container from './Container'
+import { CloseIcon, MenuIcon } from './Icons'
+
+// Matches Tailwind's `lg` breakpoint, where the full navigation is shown.
+const DESKTOP_QUERY = '(min-width: 1024px)'
+
+function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    // Close with Escape and hand focus back to the button that opened the menu.
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    // Close if the window grows to desktop size, where the menu button is hidden.
+    const desktop = window.matchMedia(DESKTOP_QUERY)
+    const handleResize = () => {
+      if (desktop.matches) setIsMenuOpen(false)
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    desktop.addEventListener('change', handleResize)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      desktop.removeEventListener('change', handleResize)
+    }
+  }, [isMenuOpen])
+
+  const closeMenu = () => setIsMenuOpen(false)
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line bg-white">
+      <Container className="flex h-16 items-center justify-between sm:h-[76px]">
+        <a href="#home" className="shrink-0 rounded-md">
+          <img
+            src={logo}
+            alt="Biashara Softwares, Smart Tech For Business"
+            width={280}
+            height={85}
+            className="h-9 w-auto sm:h-10"
+          />
+        </a>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-10">
+            {navLinks.map((link, index) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  aria-current={index === 0 ? 'page' : undefined}
+                  className="rounded-md text-base font-medium text-muted transition-colors hover:text-brand aria-[current=page]:text-brand"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <a
+          href="#pricing"
+          className="hidden rounded-btn bg-brand px-5 py-2.5 text-base font-semibold text-white transition-colors hover:bg-brand-dark lg:inline-block"
+        >
+          Get a quote
+        </a>
+
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          className="grid size-10 place-items-center rounded-btn border border-line text-navy transition-colors hover:bg-lavender lg:hidden"
+        >
+          {isMenuOpen ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
+        </button>
+      </Container>
+
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        hidden={!isMenuOpen}
+        className="absolute inset-x-0 top-full border-b border-line bg-white shadow-lg shadow-navy/5 lg:hidden"
+      >
+        <Container className="py-4">
+          <ul className="flex flex-col">
+            {navLinks.map((link, index) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  onClick={closeMenu}
+                  aria-current={index === 0 ? 'page' : undefined}
+                  className="block rounded-btn px-3 py-3 text-base font-medium text-navy transition-colors hover:bg-lavender aria-[current=page]:text-brand"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#pricing"
+            onClick={closeMenu}
+            className="mt-3 block rounded-btn bg-brand px-5 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-brand-dark"
+          >
+            Get a quote
+          </a>
+        </Container>
+      </nav>
+    </header>
+  )
+}
+
+export default Header
