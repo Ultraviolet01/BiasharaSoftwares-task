@@ -35,11 +35,16 @@ src/
     Hero.tsx              hero copy, buttons and highlights
     HeroVisual.tsx        mascots, circle and the floating activity cards
     Pricing.tsx           section heading, billing toggle and the cards grid
-    BillingToggle.tsx     One-off / Monthly switch
+    BillingToggle.tsx     One-off / Monthly switch with a sliding thumb
     PricingCard.tsx       one card, rendered for every plan in the data
+    MenuToggleIcon.tsx    hamburger lines that morph into an X
+    Reveal.tsx            fades content up when it scrolls into view
+    buttonStyles.ts       shared primary/outline button classes
     CheckItem.tsx         list item with the round tick
     Container.tsx         page width and horizontal padding
     Icons.tsx             inline SVG icons
+  hooks/
+    useInView.ts          IntersectionObserver hook used by Reveal
 ```
 
 ## How the requirements are met
@@ -59,6 +64,24 @@ src/
   one `h1`, alt text on the logo and mascots, `aria-pressed` on the toggle buttons,
   a visible purple focus ring on every focusable element. The floating "Site launched" and
   "New order" cards are hidden from screen readers because they are decoration, not real data.
+
+## Motion and interaction
+
+- **Toggle:** a navy thumb slides between One-off and Monthly, and the prices fade in when
+  they change.
+- **Buttons:** every button and button-styled link shares one set of styles: it lifts and
+  gains a soft shadow on hover, presses in when clicked, and shows the focus ring from the
+  keyboard. The "Start your project" arrow nudges right on hover.
+- **Navigation:** desktop links get an underline that grows on hover. The mobile menu fades
+  and slides open, and the menu icon morphs into an X.
+- **Hero:** the text fades up in a short stagger on load; the mascots and the activity cards
+  float gently.
+- **Pricing:** the heading and cards fade up as they scroll into view; cards lift on hover.
+- **Reduced motion:** with "reduce motion" turned on in the operating system, animations
+  and transitions are switched off and scrolling is instant.
+
+The design has no tabs, so there are none to animate; the One-off / Monthly switch is the
+only tab-like control.
 
 ## Decisions
 
