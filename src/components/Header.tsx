@@ -59,7 +59,7 @@ function Header() {
                 <a
                   href={link.href}
                   aria-current={index === 0 ? 'page' : undefined}
-                  className="rounded-md text-base font-medium text-muted transition-colors hover:text-brand aria-[current=page]:text-brand"
+                  className="relative rounded-md text-base font-medium text-muted transition-colors after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand after:transition-transform after:duration-300 after:ease-out-soft hover:text-brand hover:after:scale-x-100 aria-[current=page]:text-brand"
                 >
                   {link.label}
                 </a>
@@ -105,7 +105,7 @@ function Header() {
                   href={link.href}
                   onClick={closeMenu}
                   aria-current={index === 0 ? 'page' : undefined}
-                  className="block rounded-btn px-3 py-3 text-base font-medium text-navy transition-colors hover:bg-lavender aria-[current=page]:text-brand"
+                  className="block rounded-btn px-3 py-3 text-base font-medium text-navy transition-[background-color,padding] duration-200 hover:bg-lavender hover:pl-4 aria-[current=page]:text-brand"
                 >
                   {link.label}
                 </a>
