@@ -7,6 +7,8 @@
   --color-brand: #5e17eb;
   --color-brand-dark: #4a0fc4;
   --color-accent: #ff7a1f;
+  /* Darker orange for small text on light backgrounds (meets WCAG AA contrast) */
+  --color-accent-dark: #c2540a;
   --color-navy: #1d0b45;
   --color-lavender: #f4edff;
   --color-muted: #5b5475;
