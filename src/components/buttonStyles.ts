@@ -2,7 +2,7 @@ export type ButtonVariant = 'primary' | 'outline'
 export type ButtonSize = 'sm' | 'md'
 
 const base =
-  'group inline-flex items-center justify-center gap-2 rounded-btn border-[1.5px] font-semibold ' +
+  'group items-center justify-center gap-2 rounded-btn border-[1.5px] font-semibold ' +
   'transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-soft ' +
   'hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]'
 
@@ -22,8 +22,13 @@ const sizes: Record<ButtonSize, string> = {
 
 /**
  * Shared look for every button and button-styled link, so hover, press and
- * focus behave the same everywhere.
+ * focus behave the same everywhere. `layout` sets display (and width/margins),
+ * so a caller can use `hidden lg:inline-flex` without two display classes clashing.
  */
-export function buttonClasses(variant: ButtonVariant, size: ButtonSize = 'md', extra = '') {
-  return `${base} ${variants[variant]} ${sizes[size]} ${extra}`
+export function buttonClasses(
+  variant: ButtonVariant,
+  size: ButtonSize = 'md',
+  layout = 'inline-flex',
+) {
+  return `${base} ${variants[variant]} ${sizes[size]} ${layout}`
 }

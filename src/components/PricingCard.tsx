@@ -74,7 +74,7 @@ function PricingCard({ plan, billingCycle, className = '' }: PricingCardProps) {
 
       <button
         type="button"
-        className={buttonClasses(isFeatured ? 'primary' : 'outline', 'sm', 'mt-auto w-full')}
+        className={buttonClasses(isFeatured ? 'primary' : 'outline', 'sm', 'mt-auto flex w-full')}
       >
         {plan.cta}
       </button>
