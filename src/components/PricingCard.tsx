@@ -56,7 +56,8 @@ function PricingCard({ plan, billingCycle, className = '' }: PricingCardProps) {
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">{plan.description}</p>
 
-      <div className="mt-6">
+      {/* Keyed by the amount so it re-mounts, and animates in, whenever the price changes. */}
+      <div key={amount} className="mt-6 motion-safe:animate-price-in">
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-[36px] leading-tight font-extrabold tracking-[-0.02em]">
             {amount}
