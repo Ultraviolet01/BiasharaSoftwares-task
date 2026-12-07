@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import logo from '../assets/logo.png'
 import { navLinks } from '../data/navigation'
 import Container from './Container'
-import { CloseIcon, MenuIcon } from './Icons'
+import MenuToggleIcon from './MenuToggleIcon'
 import { buttonClasses } from './buttonStyles'
 
 // Matches Tailwind's `lg` breakpoint, where the full navigation is shown.
@@ -82,17 +82,20 @@ function Header() {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-          className="grid size-10 place-items-center rounded-btn border border-line text-navy transition-colors hover:bg-lavender lg:hidden"
+          className="grid size-10 place-items-center rounded-btn border border-line text-navy transition-[background-color,transform] duration-200 hover:bg-lavender active:scale-95 lg:hidden"
         >
-          {isMenuOpen ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
+          <MenuToggleIcon isOpen={isMenuOpen} />
         </button>
       </Container>
 
       <nav
         id="mobile-menu"
         aria-label="Mobile"
-        hidden={!isMenuOpen}
-        className="absolute inset-x-0 top-full border-b border-line bg-white shadow-lg shadow-navy/5 lg:hidden"
+        // `invisible` (visibility: hidden) keeps the closed menu out of the tab order and
+        // away from screen readers, while still letting it fade and slide.
+        className={`absolute inset-x-0 top-full border-b border-line bg-white shadow-lg shadow-navy/5 transition-[opacity,transform,visibility] duration-300 ease-out-soft lg:hidden ${
+          isMenuOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
+        }`}
       >
         <Container className="py-4">
           <ul className="flex flex-col">
