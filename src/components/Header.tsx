@@ -52,7 +52,7 @@ function Header() {
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-10">
+          <ul className="flex items-center gap-8">
             {navLinks.map((link, index) => (
               <li key={link.label}>
                 <a
