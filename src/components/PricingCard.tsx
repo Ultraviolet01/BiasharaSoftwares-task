@@ -39,7 +39,7 @@ function PricingCard({ plan, billingCycle, className = '' }: PricingCardProps) {
   return (
     <article
       aria-labelledby={titleId}
-      className={`relative flex flex-col rounded-card bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out-soft hover:-translate-y-1.5 sm:p-[30px] ${
+      className={`relative flex h-full flex-col rounded-card bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out-soft hover:-translate-y-1.5 sm:p-[30px] ${
         isFeatured
           ? 'border-2 border-brand shadow-[0_24px_60px_-20px_rgba(94,23,235,0.35)] hover:shadow-[0_32px_70px_-20px_rgba(94,23,235,0.45)]'
           : 'border border-line hover:border-brand/30 hover:shadow-[0_24px_50px_-24px_rgba(29,11,69,0.25)]'
